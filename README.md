@@ -1,70 +1,248 @@
-# Welcome to FINAI
+Here’s a clean, professional, interview-ready **README.md** for your project:
 
-## Project info
+---
 
-**URL**: [https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID](https://wallet-whisperer-94.lovable.app)
+# 💰 Finance AI — Personal Finance Intelligence Platform
 
-## How can I edit this code?
+An AI-powered Personal Finance Platform that enables users to track transactions, visualize spending patterns, and receive intelligent financial insights using LLMs and semantic retrieval.
 
-There are several ways of editing your application.
+Built with **FastAPI**, **SQLite**, **FAISS**, and **OpenAI APIs**, this project demonstrates full-stack AI system design including:
 
-**Use Lovable**
+* Transaction management
+* AI-generated financial analysis
+* Retrieval-based question answering
+* Token-efficient contextual grounding
 
+---
 
-**Use your preferred IDE**
+## 🚀 Features
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+### 📥 Transaction Management
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+* Add financial transactions
+* Store date, category, amount, and description
+* Retrieve transaction history
 
-Follow these steps:
+### 📊 Dashboard-Ready Data
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+* Backend structured to support:
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+  * Category-based spending charts
+  * Time-series trend visualization
+  * Summary analytics
 
-# Step 3: Install the necessary dependencies.
-npm i
+### 🤖 AI Financial Insights
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+* Automatically analyzes transaction history
+* Provides:
+
+  * Spending pattern analysis
+  * Budget optimization suggestions
+  * Unusual trend detection
+
+### 🧠 Retrieval-Based Q&A System (FAISS Powered)
+
+* Embeds transaction data
+* Builds a semantic vector index
+* Retrieves only relevant transactions
+* Sends focused context to the LLM
+* Reduces token usage
+* Improves response grounding
+
+---
+
+## 🏗️ Project Structure
+
+```
+finance-ai/
+│
+├── backend/
+│   ├── main.py
+│   ├── database.py
+│   ├── models.py
+│   ├── schemas.py
+│   ├── ai_service.py
+│   ├── retrieval.py
+│   └── requirements.txt
+│
+└── frontend/   (React + Vite)
 ```
 
-**Edit a file directly in GitHub**
+---
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## ⚙️ Tech Stack
 
-**Use GitHub Codespaces**
+### Backend
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+* FastAPI
+* SQLAlchemy
+* SQLite
+* FAISS (Vector Search)
+* OpenAI API
+* NumPy
+* Pydantic
 
-## What technologies are used for this project?
+### Frontend (Planned)
 
-This project is built with:
+* React
+* Vite
+* Chart.js / Recharts
+* Tailwind CSS
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+---
 
-## How can I deploy this project?
+## 🔧 Installation & Setup
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+### 1️⃣ Clone the Repository
 
-## Can I connect a custom domain to my Lovable project?
+```bash
+git clone https://github.com/yourusername/finance-ai.git
+cd finance-ai/backend
+```
 
-Yes, you can!
+### 2️⃣ Install Dependencies
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+```bash
+pip install -r requirements.txt
+```
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+### 3️⃣ Set Environment Variables
+
+Create a `.env` file:
+
+```
+OPENAI_API_KEY=your_openai_api_key
+```
+
+Or export manually:
+
+```bash
+export OPENAI_API_KEY=your_openai_api_key
+```
+
+### 4️⃣ Run the Server
+
+```bash
+uvicorn main:app --reload
+```
+
+Backend runs at:
+
+```
+http://127.0.0.1:8000
+```
+
+---
+
+## 📡 API Endpoints
+
+### ➕ Add Transaction
+
+`POST /transactions`
+
+```json
+{
+  "date": "2026-02-10",
+  "amount": 120.50,
+  "category": "Groceries",
+  "description": "Walmart weekly shopping"
+}
+```
+
+---
+
+### 📄 Get All Transactions
+
+`GET /transactions`
+
+---
+
+### 🤖 Generate Financial Insights
+
+`GET /insights`
+
+Returns:
+
+* Spending pattern analysis
+* Budget suggestions
+* Trend observations
+
+---
+
+### 💬 Ask a Financial Question
+
+`POST /ask`
+
+```json
+{
+  "question": "Where am I overspending this month?"
+}
+```
+
+Uses FAISS-powered semantic retrieval to answer intelligently.
+
+---
+
+## 🧠 Retrieval Architecture
+
+1. Convert transactions to text
+2. Generate embeddings (`text-embedding-3-small`)
+3. Store vectors in FAISS index
+4. Embed user query
+5. Retrieve top-k similar transactions
+6. Send only relevant context to LLM
+
+This approach:
+
+* Reduces token cost
+* Improves response quality
+* Demonstrates production-level AI system design
+
+---
+
+## 🎯 Why This Project Stands Out
+
+This is not just an API wrapper around GPT.
+
+It includes:
+
+* Database modeling
+* RESTful API architecture
+* Vector similarity search
+* Retrieval-Augmented Generation (RAG)
+* Token optimization strategy
+* Modular AI service layer
+
+Interview-ready explanation:
+
+> “I implemented a semantic retrieval pipeline using FAISS to prevent sending the entire transaction history to the LLM, reducing token usage and improving contextual grounding.”
+
+---
+
+## 🔮 Future Improvements
+
+* User authentication (JWT)
+* Monthly budgeting system
+* Category auto-classification
+* Persistent vector store
+* Docker deployment
+* Cloud hosting (AWS / Render / Railway)
+* Advanced analytics dashboard
+
+---
+
+## 📜 License
+
+MIT License
+
+---
+
+## 👨‍💻 Author
+
+**Vishesh Kumar**
+AI-Enabled Developer | Product Builder
+
+GitHub: [https://github.com/hellgate-coder](https://github.com/hellgate-coder)
+LinkedIn: [https://www.linkedin.com/in/vishesh-kumar-m/](https://www.linkedin.com/in/vishesh-kumar-m/)
+
+---
