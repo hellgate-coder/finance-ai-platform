@@ -231,16 +231,11 @@ Interview-ready explanation:
 
 ---
 
-## 📜 License
-
-MIT License
-
----
 
 ## 👨‍💻 Author
 
 **Vishesh Kumar**
-AI-Enabled Developer | Product Builder
+
 
 GitHub: [https://github.com/hellgate-coder](https://github.com/hellgate-coder)
 LinkedIn: [https://www.linkedin.com/in/vishesh-kumar-m/](https://www.linkedin.com/in/vishesh-kumar-m/)
