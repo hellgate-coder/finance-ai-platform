@@ -1,4 +1,4 @@
-# Welcome to your Lovable project
+# Welcome to FINAI
 
 ## Project info
 
